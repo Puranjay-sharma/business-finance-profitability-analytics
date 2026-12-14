@@ -1,0 +1,76 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 380,
+            "y": 140
+          },
+          "nodeIndex": "fact_journal_lines",
+          "size": {
+            "height": 250,
+            "width": 234
+          }
+        },
+        {
+          "location": {
+            "x": 60,
+            "y": 40
+          },
+          "nodeIndex": "dim_date",
+          "size": {
+            "height": 220,
+            "width": 234
+          }
+        },
+        {
+          "location": {
+            "x": 700,
+            "y": 40
+          },
+          "nodeIndex": "dim_accounts",
+          "size": {
+            "height": 240,
+            "width": 234
+          }
+        },
+        {
+          "location": {
+            "x": 700,
+            "y": 310
+          },
+          "nodeIndex": "dim_cost_centres",
+          "size": {
+            "height": 200,
+            "width": 234
+          }
+        },
+        {
+          "location": {
+            "x": 60,
+            "y": 310
+          },
+          "nodeIndex": "_Measures",
+          "size": {
+            "height": 180,
+            "width": 234
+          }
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,19 @@
+CostCentreCode,CostCentreName,CostCentreType,StoreFormat,RegionCode,RegionName,OpenDate
+RET-S001,Hypermarket Dubai 001,Store,Hypermarket,DXB,Dubai,2014-03-01
+RET-S002,Express Abu Dhabi 002,Store,Express,AUH,Abu Dhabi,2015-09-01
+RET-S003,Supermarket Sharjah 003,Store,Supermarket,SHJ,Sharjah,2016-05-01
+RET-S004,Supermarket Dubai 004,Store,Supermarket,DXB,Dubai,2017-11-01
+RET-S005,Express Abu Dhabi 005,Store,Express,AUH,Abu Dhabi,2018-02-01
+RET-S006,Supermarket Sharjah 006,Store,Supermarket,SHJ,Sharjah,2019-06-01
+RET-S007,Hypermarket Dubai 007,Store,Hypermarket,DXB,Dubai,2020-10-01
+RET-S008,Supermarket Abu Dhabi 008,Store,Supermarket,AUH,Abu Dhabi,2021-04-01
+RET-S009,Express Sharjah 009,Store,Express,SHJ,Sharjah,2022-01-15
+RET-S010,Supermarket Dubai 010,Store,Supermarket,DXB,Dubai,2023-05-01
+RET-S011,Supermarket Abu Dhabi 011,Store,Supermarket,AUH,Abu Dhabi,2025-04-01
+RET-S012,Supermarket Sharjah 012,Store,Supermarket,SHJ,Sharjah,2025-09-01
+RET-DC,Distribution centre Jebel Ali,Distribution centre,,SCM,Supply chain,2014-01-01
+RET-HQ-FIN,Finance,Head office,,HQ,Head office,2014-01-01
+RET-HQ-MKT,Marketing,Head office,,HQ,Head office,2014-01-01
+RET-HQ-IT,IT and systems,Head office,,HQ,Head office,2014-01-01
+RET-HQ-HR,People,Head office,,HQ,Head office,2014-01-01
+RET-HQ-EXE,Executive office,Head office,,HQ,Head office,2014-01-01

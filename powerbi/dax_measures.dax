@@ -1,0 +1,38 @@
+-- =============================================================================
+-- DAX Measure Library — Business Finance, P&L Profitability & Cash Flow
+-- =============================================================================
+
+Total Revenue ($) =
+CALCULATE(SUM(fact_journal_lines[signed_credit_minus_debit]), dim_accounts[account_class] = "Revenue")
+
+Total Expenses ($) =
+CALCULATE(-SUM(fact_journal_lines[signed_credit_minus_debit]), dim_accounts[account_class] = "Expense")
+
+Net Income ($) =
+CALCULATE(SUM(fact_journal_lines[signed_credit_minus_debit]), dim_accounts[statement] = "P&L")
+
+Net Profit Margin % = DIVIDE([Net Income ($)], [Total Revenue ($)], 0)
+
+Gross Profit ($) =
+CALCULATE(
+    SUM(fact_journal_lines[signed_credit_minus_debit]),
+    dim_accounts[reporting_line_name] IN {"Revenue", "Cost of sales"}
+)
+
+Gross Margin % =
+VAR SalesRev = CALCULATE(SUM(fact_journal_lines[signed_credit_minus_debit]), dim_accounts[reporting_line_name] = "Revenue")
+RETURN DIVIDE([Gross Profit ($)], SalesRev, 0)
+
+Operating Cash Inflows ($) =
+CALCULATE(SUM(fact_journal_lines[debit]), dim_accounts[reporting_line_name] = "Cash and bank", fact_journal_lines[is_opening_balance] = FALSE())
+
+Operating Cash Outflows ($) =
+CALCULATE(SUM(fact_journal_lines[credit]), dim_accounts[reporting_line_name] = "Cash and bank", fact_journal_lines[is_opening_balance] = FALSE())
+
+Operating Net Cash Flow ($) = [Operating Cash Inflows ($)] - [Operating Cash Outflows ($)]
+
+Ending Bank Cash ($) =
+CALCULATE(SUM(fact_journal_lines[signed_debit_minus_credit]), dim_accounts[reporting_line_name] = "Cash and bank", DATESYTD(dim_date[date]))
+
+Jan Baseline Revenue ($) =
+CALCULATE([Total Revenue ($)], REMOVEFILTERS(dim_date), dim_date[year_month] = "2024-01")

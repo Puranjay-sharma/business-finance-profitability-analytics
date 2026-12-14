@@ -1,0 +1,176 @@
+table fact_journal_lines
+	lineageTag: d19509ff-be27-4e2c-811b-728ed02c238a
+
+	column journal_line_id
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 8cd641b3-8651-442d-8dd3-029f5bf0f628
+		summarizeBy: none
+		sourceColumn: journal_line_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column journal_id
+		dataType: string
+		lineageTag: 5b30a57c-1586-4148-87d9-024c2d3ca7ca
+		summarizeBy: none
+		sourceColumn: journal_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f47f3d90-0541-4e0b-b1a2-01e2a4d09e33
+		summarizeBy: none
+		sourceColumn: line_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column posting_date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 034c82fe-c992-4900-8689-7c5dd7af5f45
+		summarizeBy: none
+		sourceColumn: posting_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_key
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 7b79a2c2-af27-420e-98aa-47ba5cfb7b3e
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column period_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 86bd00e5-36fa-4c82-b109-ba3395323593
+		summarizeBy: none
+		sourceColumn: period_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_code
+		dataType: string
+		isHidden
+		lineageTag: 36236034-efe8-49a8-a1b3-685152d8d641
+		summarizeBy: none
+		sourceColumn: source_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_name
+		dataType: string
+		lineageTag: 14aa052d-24bc-456e-96ba-d31619e76c94
+		summarizeBy: none
+		sourceColumn: source_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_code
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0c3f49c6-ea31-4e76-99b0-c082965fa4c7
+		summarizeBy: none
+		sourceColumn: account_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_centre_code
+		dataType: string
+		isHidden
+		lineageTag: dc31a85a-544c-43ee-a52a-48e2e70f0cd2
+		summarizeBy: none
+		sourceColumn: cost_centre_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column debit
+		dataType: double
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: 86904cf4-bee1-4532-b143-723afe8462c9
+		summarizeBy: none
+		sourceColumn: debit
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit
+		dataType: double
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: 552d3376-9c4f-42af-8081-b8cdf6425758
+		summarizeBy: none
+		sourceColumn: credit
+
+		annotation SummarizationSetBy = Automatic
+
+	column signed_credit_minus_debit
+		dataType: double
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: eb9cc0a6-d12b-404d-a911-e23c27e780bc
+		summarizeBy: none
+		sourceColumn: signed_credit_minus_debit
+
+		annotation SummarizationSetBy = Automatic
+
+	column signed_debit_minus_credit
+		dataType: double
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: f9badfd1-1922-49fd-80d2-e7ab70f64457
+		summarizeBy: none
+		sourceColumn: signed_debit_minus_credit
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_opening_balance
+		dataType: boolean
+		lineageTag: 4df7f37b-ad22-45d9-9892-9b377fd45d35
+		summarizeBy: none
+		sourceColumn: is_opening_balance
+
+		annotation SummarizationSetBy = Automatic
+
+	column reverses_journal_id
+		dataType: string
+		isHidden
+		lineageTag: bad0ea6d-33bb-44ba-ae23-6bbc5e318764
+		summarizeBy: none
+		sourceColumn: reverses_journal_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column description
+		dataType: string
+		lineageTag: a03f7f4e-a92b-4a9b-89d0-948d0a376bdd
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_journal_lines = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("d:\Work\projects\03-business-finance-profitability-analytics\output\fact_journal_lines.csv"), [Delimiter = ",", Columns = 17, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"journal_line_id", Int64.Type}, {"journal_id", type text}, {"line_no", Int64.Type}, {"posting_date", type date}, {"date_key", type date}, {"period_key", Int64.Type}, {"source_code", type text}, {"source_name", type text}, {"account_code", Int64.Type}, {"cost_centre_code", type text}, {"debit", type number}, {"credit", type number}, {"signed_credit_minus_debit", type number}, {"signed_debit_minus_credit", type number}, {"is_opening_balance", type logical}, {"reverses_journal_id", type text}, {"description", type text}})
+				in
+				  #"Changed column type"

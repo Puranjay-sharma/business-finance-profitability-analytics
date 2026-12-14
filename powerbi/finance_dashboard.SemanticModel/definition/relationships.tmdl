@@ -1,0 +1,11 @@
+relationship f116d90a-fa6f-46e1-a19c-498a453a5fe3
+	fromColumn: fact_journal_lines.date_key
+	toColumn: dim_date.date_key
+
+relationship c4fd7de8-edeb-419f-ad76-673298643861
+	fromColumn: fact_journal_lines.account_code
+	toColumn: dim_accounts.account_code
+
+relationship 7c4e2d2d-8a6f-4c56-a5d7-856dd62ba2ee
+	fromColumn: fact_journal_lines.cost_centre_code
+	toColumn: dim_cost_centres.cost_centre_code

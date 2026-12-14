@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "finance_dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7f7d396a-7156-4f44-a1de-d46e1287dc3f"
+  }
+}

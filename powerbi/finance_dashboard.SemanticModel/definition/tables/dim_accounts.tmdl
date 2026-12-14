@@ -1,0 +1,97 @@
+table dim_accounts
+	lineageTag: a7215575-9a86-4546-8cde-c4366a38629d
+
+	column account_code
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: cca1899c-bc5f-4ead-acf7-46154a76955d
+		summarizeBy: none
+		sourceColumn: account_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_name
+		dataType: string
+		lineageTag: 5d89dd98-3920-4784-a084-b0e292b80952
+		summarizeBy: none
+		sourceColumn: account_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_class
+		dataType: string
+		lineageTag: 6e3cbad9-477c-4072-add0-c54ccae5b45d
+		summarizeBy: none
+		sourceColumn: account_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_type
+		dataType: string
+		lineageTag: 539c1a40-b746-4930-9770-d482a8b50573
+		summarizeBy: none
+		sourceColumn: account_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column normal_balance
+		dataType: string
+		lineageTag: 43a077c8-2977-4eda-930a-f9ce12fca305
+		summarizeBy: none
+		sourceColumn: normal_balance
+
+		annotation SummarizationSetBy = Automatic
+
+	column reporting_line_code
+		dataType: string
+		isHidden
+		lineageTag: 7fb104df-de73-479c-9a5c-798ab8d08db3
+		summarizeBy: none
+		sourceColumn: reporting_line_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column reporting_line_name
+		dataType: string
+		lineageTag: 9e362354-2582-4753-87d8-5ffbfd0d271a
+		summarizeBy: none
+		sourceColumn: reporting_line_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column statement
+		dataType: string
+		lineageTag: 10e414e9-4d29-49e2-b490-f27394805c33
+		summarizeBy: none
+		sourceColumn: statement
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d8c2b7e4-eee5-4604-bb4c-441afc75e567
+		summarizeBy: none
+		sourceColumn: line_sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_behaviour
+		dataType: string
+		lineageTag: cc89acb9-4303-46cd-90c4-86f1da7c9e0b
+		summarizeBy: none
+		sourceColumn: cost_behaviour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_accounts = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("d:\Work\projects\03-business-finance-profitability-analytics\output\dim_accounts.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"account_code", Int64.Type}, {"account_name", type text}, {"account_class", type text}, {"account_type", type text}, {"normal_balance", type text}, {"reporting_line_code", type text}, {"reporting_line_name", type text}, {"statement", type text}, {"line_sort_order", Int64.Type}, {"cost_behaviour", type text}})
+				in
+				  #"Changed column type"

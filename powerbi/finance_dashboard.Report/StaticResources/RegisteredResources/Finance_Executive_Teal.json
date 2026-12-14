@@ -1,0 +1,15 @@
+{
+  "name": "Finance_Executive_Teal",
+  "dataColors": ["#0F766E", "#1D4ED8", "#DC2626", "#D97706", "#334155", "#64748B"],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#0F766E",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"color": {"solid": {"color": "#FFFFFF"}}}],
+        "border": [{"show": true, "color": {"solid": {"color": "#E2E8F0"}}, "radius": 8}]
+      }
+    }
+  }
+}

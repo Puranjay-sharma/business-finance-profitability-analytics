@@ -1,0 +1,19 @@
+cost_centre_code,cost_centre_name,cost_centre_type,store_format,region_code,region_name,open_date,is_operating_q1_2024
+RET-S001,Hypermarket Dubai 001,Store,Hypermarket,DXB,Dubai,2014-03-01,True
+RET-S002,Express Abu Dhabi 002,Store,Express,AUH,Abu Dhabi,2015-09-01,True
+RET-S003,Supermarket Sharjah 003,Store,Supermarket,SHJ,Sharjah,2016-05-01,True
+RET-S004,Supermarket Dubai 004,Store,Supermarket,DXB,Dubai,2017-11-01,True
+RET-S005,Express Abu Dhabi 005,Store,Express,AUH,Abu Dhabi,2018-02-01,True
+RET-S006,Supermarket Sharjah 006,Store,Supermarket,SHJ,Sharjah,2019-06-01,True
+RET-S007,Hypermarket Dubai 007,Store,Hypermarket,DXB,Dubai,2020-10-01,True
+RET-S008,Supermarket Abu Dhabi 008,Store,Supermarket,AUH,Abu Dhabi,2021-04-01,True
+RET-S009,Express Sharjah 009,Store,Express,SHJ,Sharjah,2022-01-15,True
+RET-S010,Supermarket Dubai 010,Store,Supermarket,DXB,Dubai,2023-05-01,True
+RET-S011,Supermarket Abu Dhabi 011,Store,Supermarket,AUH,Abu Dhabi,2025-04-01,False
+RET-S012,Supermarket Sharjah 012,Store,Supermarket,SHJ,Sharjah,2025-09-01,False
+RET-DC,Distribution centre Jebel Ali,Distribution centre,Corporate / Supply Chain,SCM,Supply chain,2014-01-01,True
+RET-HQ-FIN,Finance,Head office,Corporate / Supply Chain,HQ,Head office,2014-01-01,True
+RET-HQ-MKT,Marketing,Head office,Corporate / Supply Chain,HQ,Head office,2014-01-01,True
+RET-HQ-IT,IT and systems,Head office,Corporate / Supply Chain,HQ,Head office,2014-01-01,True
+RET-HQ-HR,People,Head office,Corporate / Supply Chain,HQ,Head office,2014-01-01,True
+RET-HQ-EXE,Executive office,Head office,Corporate / Supply Chain,HQ,Head office,2014-01-01,True

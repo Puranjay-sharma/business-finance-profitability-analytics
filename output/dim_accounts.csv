@@ -1,0 +1,81 @@
+account_code,account_name,account_class,account_type,normal_balance,reporting_line_code,reporting_line_name,statement,line_sort_order,cost_behaviour
+10100,Cash at bank - operating,Asset,Balance sheet,Debit,BS-CASH,Cash and bank,Balance sheet,280,Not applicable
+10200,Cash at bank - collections,Asset,Balance sheet,Debit,BS-CASH,Cash and bank,Balance sheet,280,Not applicable
+11100,Card acquirer receivable,Asset,Balance sheet,Debit,BS-AR,Trade receivables,Balance sheet,250,Not applicable
+12200,Inventory - goods for resale,Asset,Balance sheet,Debit,BS-INV,Inventories,Balance sheet,240,Not applicable
+13300,"Fixtures, fittings and IT - cost",Asset,Balance sheet,Debit,BS-PPE,"Property, plant and equipment",Balance sheet,210,Not applicable
+13930,Accumulated depreciation - fixtures and IT,Asset,Balance sheet,Credit,BS-PPE,"Property, plant and equipment",Balance sheet,210,Not applicable
+15000,Prepayments,Asset,Balance sheet,Debit,BS-OCA,Prepayments and other current assets,Balance sheet,270,Not applicable
+20000,Trade payables,Liability,Balance sheet,Credit,BS-AP,Trade payables,Balance sheet,310,Not applicable
+20100,Accrued expenses,Liability,Balance sheet,Credit,BS-ACC,Accruals and other payables,Balance sheet,330,Not applicable
+20200,Accrued salaries,Liability,Balance sheet,Credit,BS-ACC,Accruals and other payables,Balance sheet,330,Not applicable
+20800,Dividends payable - shareholders,Liability,Balance sheet,Credit,BS-DIVP,Dividends payable,Balance sheet,360,Not applicable
+21000,Bank borrowings,Liability,Balance sheet,Credit,BS-BOR,Borrowings,Balance sheet,340,Not applicable
+22000,Income tax and zakat payable,Liability,Balance sheet,Credit,BS-TAXP,Tax and zakat payable,Balance sheet,350,Not applicable
+30000,Share capital,Equity,Balance sheet,Credit,BS-SC,Share capital,Balance sheet,410,Not applicable
+31000,Retained earnings,Equity,Balance sheet,Credit,BS-RE,Retained earnings,Balance sheet,420,Not applicable
+40100,Sales - fresh produce,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40101,Sales - meat and poultry,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40102,Sales - dairy and eggs,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40103,Sales - bakery,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40104,Sales - frozen food,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40105,Sales - rice and staples,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40106,Sales - canned and packaged,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40107,Sales - beverages,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40108,Sales - snacks and confectionery,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40109,Sales - breakfast and spreads,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40110,Sales - household cleaning,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40111,Sales - personal care,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40112,Sales - baby care,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40113,Sales - home and kitchen,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40114,Sales - electronics accessories,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+40115,Sales - seasonal and gifts,Revenue,P&L,Credit,PL-REV,Revenue,P&L,10,Revenue
+42000,Other operating income,Revenue,P&L,Credit,PL-OOI,Other operating income,P&L,55,Revenue
+42100,Interest income - bank,Revenue,P&L,Credit,PL-FINC,Finance income,P&L,90,Revenue
+50100,Purchases - fresh produce,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50101,Purchases - meat and poultry,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50102,Purchases - dairy and eggs,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50103,Purchases - bakery,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50104,Purchases - frozen food,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50105,Purchases - rice and staples,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50106,Purchases - canned and packaged,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50107,Purchases - beverages,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50108,Purchases - snacks and confectionery,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50109,Purchases - breakfast and spreads,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50110,Purchases - household cleaning,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50111,Purchases - personal care,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50112,Purchases - baby care,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50113,Purchases - home and kitchen,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50114,Purchases - electronics accessories,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+50115,Purchases - seasonal and gifts,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+59000,Change in inventory,Expense,P&L,Debit,PL-COS,Cost of sales,P&L,20,Variable
+60000,Store staff salaries,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Fixed
+60002,Warehouse staff salaries,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Fixed
+60003,Staff benefits,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Fixed
+61000,Store and branch rent,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Fixed
+61001,Warehouse rent,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Fixed
+61002,Service charges,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Fixed
+61003,Security,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Fixed
+61004,Office rent,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Fixed
+62000,Utilities - electricity,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Semi-variable
+62001,Utilities - water,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Semi-variable
+62002,Utilities - cooling,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Semi-variable
+63000,Marketing - advertising,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Fixed
+63001,Marketing - promotions,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Fixed
+63002,Marketing - digital,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Fixed
+63003,Marketing - loyalty programme,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Fixed
+64000,Head office salaries,Expense,P&L,Debit,PL-ADM,Administrative expenses,P&L,50,Fixed
+64001,Professional fees,Expense,P&L,Debit,PL-ADM,Administrative expenses,P&L,50,Fixed
+64002,Insurance,Expense,P&L,Debit,PL-ADM,Administrative expenses,P&L,50,Fixed
+64003,Travel,Expense,P&L,Debit,PL-ADM,Administrative expenses,P&L,50,Fixed
+64004,Office costs,Expense,P&L,Debit,PL-ADM,Administrative expenses,P&L,50,Fixed
+64005,Licences and fees,Expense,P&L,Debit,PL-ADM,Administrative expenses,P&L,50,Fixed
+65000,IT - services,Expense,P&L,Debit,PL-ADM,Administrative expenses,P&L,50,Fixed
+65001,IT - software licences,Expense,P&L,Debit,PL-ADM,Administrative expenses,P&L,50,Fixed
+65002,IT - telecoms,Expense,P&L,Debit,PL-ADM,Administrative expenses,P&L,50,Fixed
+66000,Repairs - stores and depots,Expense,P&L,Debit,PL-SELL,Selling and distribution expenses,P&L,40,Semi-variable
+66100,Repairs - offices,Expense,P&L,Debit,PL-ADM,Administrative expenses,P&L,50,Fixed
+68030,Depreciation - fixtures and IT,Expense,P&L,Debit,PL-DEP,Depreciation and amortisation,P&L,60,Fixed
+70000,Interest expense - bank,Expense,P&L,Debit,PL-FINX,Finance costs,P&L,100,Fixed
+71000,Bank and card charges,Expense,P&L,Debit,PL-FINX,Finance costs,P&L,100,Variable
+80000,Income tax and zakat,Expense,P&L,Debit,PL-TAX,Income tax and zakat,P&L,150,Not applicable

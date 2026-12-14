@@ -1,0 +1,42 @@
+/// Corporate P&L, Margin, Cost Behaviour & Cash Flow DAX measures
+table _Measures
+	lineageTag: 26f04dee-c82d-4f3b-952f-1be77db68ab0
+
+	/// Total P&L Revenue including sales and operating/finance income
+	measure 'Total Revenue' = CALCULATE(SUM(fact_journal_lines[signed_credit_minus_debit]), dim_accounts[account_class] = "Revenue")
+		formatString: \$#,0.00;(-\$#,0.00);\$#,0.00
+		displayFolder: P&L & Margins
+		lineageTag: 165f5951-0021-4c89-be98-2e05efae51dd
+
+	/// Total P&L Expenses across COGS, Selling/Admin, Depr, Finance & Tax
+	measure 'Total Expenses' = CALCULATE(-SUM(fact_journal_lines[signed_credit_minus_debit]), dim_accounts[account_class] = "Expense")
+		formatString: \$#,0.00;(-\$#,0.00);\$#,0.00
+		displayFolder: P&L & Margins
+		lineageTag: 1e70bed9-f920-4c15-9346-c0f053d6f16c
+
+	/// Net Income (Revenue minus Expenses)
+	measure 'Net Income' = CALCULATE(SUM(fact_journal_lines[signed_credit_minus_debit]), dim_accounts[statement] = "P&L")
+		formatString: \$#,0.00;(-\$#,0.00);\$#,0.00
+		displayFolder: P&L & Margins
+		lineageTag: 8d9b7898-2caa-485d-86af-cb6d00d7f7b3
+
+	/// Net Profit Margin %
+	measure 'Net Profit Margin %' = DIVIDE([Net Income], [Total Revenue], 0)
+		formatString: 0.00%
+		displayFolder: P&L & Margins
+		lineageTag: d9dc4b51-56dd-4df3-9581-71622e7992bc
+
+	/// Operating Net Cash Flow excluding Opening Balance entries
+	measure 'Operating Net Cash Flow' = CALCULATE(SUM(fact_journal_lines[signed_debit_minus_credit]), dim_accounts[reporting_line_name] = "Cash and bank", fact_journal_lines[is_opening_balance] = FALSE())
+		formatString: \$#,0.00;(-\$#,0.00);\$#,0.00
+		displayFolder: Cash Flow
+		lineageTag: f6f668e4-cdf7-43bf-a8a6-81f1a26a4f80
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				  #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"

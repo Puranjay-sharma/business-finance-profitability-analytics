@@ -1,0 +1,81 @@
+table dim_cost_centres
+	lineageTag: 3c1febaf-1952-42eb-9acf-600b53a887cd
+
+	column cost_centre_code
+		dataType: string
+		isKey
+		lineageTag: 7b6d648e-303f-438a-9602-601f6b9df74d
+		summarizeBy: none
+		sourceColumn: cost_centre_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_centre_name
+		dataType: string
+		lineageTag: 1dfc9305-1c44-4cd2-acc1-d63d64db31e1
+		summarizeBy: none
+		sourceColumn: cost_centre_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_centre_type
+		dataType: string
+		lineageTag: b07fd03d-fdb7-49d7-bdc1-6d1a81540aa1
+		summarizeBy: none
+		sourceColumn: cost_centre_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_format
+		dataType: string
+		lineageTag: 631a9aa0-8f83-4819-acbb-aba0963660e3
+		summarizeBy: none
+		sourceColumn: store_format
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_code
+		dataType: string
+		isHidden
+		lineageTag: d27f7373-7205-4f43-922c-261ffb29fd88
+		summarizeBy: none
+		sourceColumn: region_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_name
+		dataType: string
+		lineageTag: 9b414a66-84f0-41c9-9fdc-e95cbac33795
+		summarizeBy: none
+		sourceColumn: region_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d6b54421-ceec-4be3-bb2d-3472410f09aa
+		summarizeBy: none
+		sourceColumn: open_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_operating_q1_2024
+		dataType: boolean
+		lineageTag: 62036bc3-d446-4a6b-a177-db5f6b66c87b
+		summarizeBy: none
+		sourceColumn: is_operating_q1_2024
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_cost_centres = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("d:\Work\projects\03-business-finance-profitability-analytics\output\dim_cost_centres.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"cost_centre_code", type text}, {"cost_centre_name", type text}, {"cost_centre_type", type text}, {"store_format", type text}, {"region_code", type text}, {"region_name", type text}, {"open_date", type date}, {"is_operating_q1_2024", type logical}})
+				in
+				  #"Changed column type"
